@@ -1,6 +1,6 @@
 # Suno Dify 插件：手把手教程
 
-**Suno** 是可独立安装的 Ace 服务集成，不代表 Suno 官方账号或背书。插件免费，实际请求按 Ace 账号权限和当前价格计费。
+**Suno** 是由 Ace Data Cloud 发布的独立集成，不声称与 Suno 存在关联或获得其背书。插件免费，实际请求按 Ace 账号权限和当前价格计费。
 
 **0.0.4 版本说明：**安装此版本后可看到明确的提供方标题、市场分类和界面内 Applications 获取 Key 链接。请核对工作区版本及[市场入口](https://marketplace.dify.ai/plugin/acedatacloud/suno)；市场或已安装旧包可能仍显示此前标题。保留的截图是真实历史界面，不是本次元数据更新的新截图。
 
@@ -10,11 +10,9 @@
 
 ## 1. 安装正确的插件
 
-打开 [Suno 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/suno)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Suno**，卡片应显示 **From Marketplace**。
+打开 [Suno 市场页](https://marketplace.dify.ai/plugin/acedatacloud/suno)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Suno（Ace Data Cloud）**，卡片应显示 **From Marketplace**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
-
-![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/01-installed.png)
 
 ## 2. 获取能调用该服务的 API Key
 
@@ -32,7 +30,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 ## 3. 在 Dify 中保存凭据
 
-1. 进入 **Integrations → Tools → Tool Plugin → Suno**。
+1. 进入 **Integrations → Tools → Tool Plugin → Suno（Ace Data Cloud）**。
 2. 点击 **API Key Authorization Configuration（API Key 授权配置）**。如果已有凭据，先点 **1 Authorization**，再进入配置。
 3. **Authorization Name（授权名称）**填写 `Ace Data Cloud`；**Ace Data Cloud Bearer Token** 填刚复制的 Key。
 4. 选择谁可以使用该凭据，点 **Save（保存）**。不要把 Key 放进提示词或导出的工作流。
@@ -45,9 +43,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 **Start → Suno Generate Audios（Suno 生成歌曲） → Suno Retrieve Task（查询任务） → Output**。
 
-把生成节点重命名为 **Suno**，查询节点命名为 **Retrieve completed task**，便于对照截图。首跑先用固定参数，Start 不用加输入。生成节点的 **Retry on Failure（失败重试）**保持关闭。
-
-![节点连线总览](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/03-workflow.png)
+把生成节点重命名为 **Suno**，查询节点命名为 **Retrieve completed task**，便于执行后续步骤。首跑先用固定参数，Start 不用加输入。生成节点的 **Retry on Failure（失败重试）**保持关闭。
 
 选中生成/调用节点，按表填写；没有列出的可选参数先留空。
 
@@ -65,13 +61,9 @@ A short gentle instrumental piano melody for a sunrise, no vocals.
 
 首跑打开 **Instrumental**（纯音乐）。Duration 是目标时长，并不保证成品精确等长。自定义人声歌曲需要歌词或歌词提示词；运行中的试听链接不代表最终完成。
 
-![填写实际参数](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/03-configure.png)
-
 ## 5. 绑定同一个任务并等待结果
 
 选中 **Suno Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Suno → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**Wait up to seconds（最长等待秒数）**填 `240`，本例 Trace ID 留空。
-
-![选择生成节点的task_id变量](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/04-task-id.png)
 
 选中 **Output**，点击 **+** 添加以下输出，并从 **Retrieve completed task** 节点选择对应变量：
 
@@ -101,9 +93,7 @@ A short gentle instrumental piano melody for a sunrise, no vocals.
 }
 ```
 
-![真实Dify成功结果](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/06-result.png)
-
-实际运行示例；你的任务 ID 和链接会不同。
+你的任务 ID 和链接会与示例不同。
 
 ## 常见问题
 

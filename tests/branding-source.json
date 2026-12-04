@@ -1,5 +1,5 @@
 {
-  "url": "https://cdn.acedata.cloud/l3ffw7.jpg",
-  "source": "live service icon_url",
-  "sha256": "d2ccb1c0039519a68913ad447114f8f9ecca161ffc2105cd61c414e06f8747d9"
+  "source": "Original text-based identification graphic for the Ace Data Cloud integration; not an official Suno logo",
+  "generator": "tests/create_brand_icon.py",
+  "sha256": "56a64481e6b5bd3b0f7486ea01f38f5d9bf63509df187ff8186b78308bc56442"
 }
