@@ -31,7 +31,10 @@ def test_sdk_registration_and_branded_assets():
 
     provenance = json.loads(Path("tests/branding-source.json").read_text())
     icon = Path("_assets") / registration.configuration.icon
+    manifest = yaml.safe_load(Path("manifest.yaml").read_text())
+    provider = yaml.safe_load(Path("provider/suno.yaml").read_text())["identity"]
     assert icon.is_file()
+    assert manifest["icon_dark"] == provider["icon"] == provider["icon_dark"] == icon.name
     assert hashlib.sha256(icon.read_bytes()).hexdigest() == provenance["sha256"]
 
 

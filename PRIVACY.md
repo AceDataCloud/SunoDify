@@ -2,6 +2,8 @@
 
 Effective date: 2026-10-07. Maintainer/contact: Ace Data Cloud, dev@acedata.cloud.
 
+This is an independent Ace Data Cloud integration; no affiliation with or endorsement by Suno is claimed.
+
 This plugin sends your API key in an HTTPS Authorization header to `api.acedata.cloud`. It sends the inputs you choose for the selected Suno operation, including prompts, text, settings, reference media URLs and identifiers as applicable. Such inputs may contain personal information if you include it. The API receives ordinary connection metadata, including the Dify server's IP address, and usage information required to operate and bill the service. Voice, persona and custom-model operations, where exposed, send authorized recordings, transcripts and the selected metadata. They may create persistent API-side assets or incur separate training/creation charges. Remove those assets using the applicable API or account controls.
 
 The plugin's only direct API recipient is Ace Data Cloud. API processing, retention and service providers follow the [Ace Data Cloud privacy policy](https://platform.acedata.cloud/privacy). The plugin passes reference URLs to the API without fetching those references itself. It returns public result fields and output links to Dify. Dify may fetch or render the links under your deployment's policies.

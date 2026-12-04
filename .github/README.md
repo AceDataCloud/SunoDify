@@ -2,7 +2,7 @@
 
 # Suno for Dify: step-by-step guide
 
-**Suno** is the independently installable Ace integration, not an official Suno account or endorsement. The plugin is free; service requests follow your Ace account permissions and current pricing.
+**Suno** is an independent Ace Data Cloud integration; no affiliation with or endorsement by Suno is claimed. The plugin is free; service requests follow your Ace account permissions and current pricing.
 
 **Version 0.0.4 guide:** the explicit provider label, Marketplace `entertainment` category and in-product Applications link apply when this version is installed. Check the version in your workspace and the [Marketplace entry](https://marketplace.dify.ai/plugin/acedatacloud/suno); an older public or installed package may show the previous label. Existing screenshots are real historical interface captures, not screenshots of this metadata update.
 
@@ -12,11 +12,9 @@ Generate instrumental music and retrieve the completed audio. This guide takes y
 
 ## 1. Install the correct plugin
 
-Open [Suno by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/suno) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Suno**. Its card should say **From Marketplace**.
+Open [Suno by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/suno) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Suno by Ace Data Cloud**. Its card should say **From Marketplace**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
-
-![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/01-installed.png)
 
 ## 2. Get an API key with the correct access
 
@@ -34,7 +32,7 @@ Copy only the token string. Do not add `Bearer `, quotation marks, or the screen
 
 ## 3. Authorize Suno in Dify
 
-1. Open **Integrations → Tools → Tool Plugin → Suno**.
+1. Open **Integrations → Tools → Tool Plugin → Suno by Ace Data Cloud**.
 2. Click **API Key Authorization Configuration**. If an authorization already exists, click **1 Authorization** first, then the configuration button.
 3. Enter an **Authorization Name**, such as `Ace Data Cloud`, and paste the copied token into **Ace Data Cloud Bearer Token**.
 4. Choose who may use the credential and click **Save**. Never put a key in a prompt or workflow export.
@@ -47,9 +45,7 @@ Open **Studio → Create → Create from Blank → Workflow**, name it, and crea
 
 **Start → Suno Generate Audios → Suno Retrieve Task → Output**.
 
-Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the generation node **Suno** and the query node **Retrieve completed task** to match the screenshots. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
-
-![Workflow connections](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/03-workflow.png)
+Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the generation node **Suno** and the query node **Retrieve completed task** for the steps below. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
 
 Select **Suno Generate Audios** and set these fields. Leave unmentioned optional fields empty.
 
@@ -67,13 +63,9 @@ A short gentle instrumental piano melody for a sunrise, no vocals.
 
 Turn **Instrumental** on for this first run. Duration is a target, not a guaranteed track length. Custom vocal music needs lyrics or a lyric prompt. A playable preview while running is not a final result.
 
-![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/03-configure.png)
-
 ## 5. Wait for the same task and map the result
 
 Select **Suno Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Suno → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example.
-
-![Task ID variable binding](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/04-task-id.png)
 
 Select **Output**, click **+** to add output fields, and choose the variables below from **Retrieve completed task**:
 
@@ -103,9 +95,7 @@ A completed result has this shape (the URL below illustrates the field; use your
 }
 ```
 
-![Actual completed Dify result](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/06-result.png)
-
-Actual run example; your task ID and media URL will differ.
+Your task ID and media URL will differ from the example.
 
 ## Troubleshooting
 

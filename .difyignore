@@ -1,5 +1,7 @@
 .git
 .git/
+.gitignore
+.difyignore
 .github/
 .env*
 .venv
@@ -11,3 +13,4 @@ __pycache__/
 tests/
 pyproject.toml
 docs/
+_assets/tutorial/
