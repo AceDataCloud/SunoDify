@@ -4,7 +4,9 @@
 
 Create songs and instrumentals, write lyrics and retrieve finished tracks in Dify. **Suno** is an independent Ace Data Cloud integration; no affiliation with or endorsement by Suno is claimed.
 
-[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/SunoDify/main/docs/quickstart.dify.yml)
+[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+
+> **Create your first audio.** Install the plugin and configure your Ace API key. [Import the example workflow](https://raw.githubusercontent.com/AceDataCloud/SunoDify/v0.1.2/docs/quickstart.dify.yml) in Studio, select your credential, and choose **Test Run**. Open the audio link in `media_urls`. If the task is pending, look up the original `task_id`.
 
 ## 1. Install
 
@@ -111,8 +113,6 @@ Your task ID and media URL will differ from the example.
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
 | Media link will not load | Check the task is terminal and the returned link is accessible from the Dify server/browser. |
-
-[Download the ready-to-import workflow](https://github.com/AceDataCloud/SunoDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio, then configure your own key; the file contains no credentials.
 
 ## Privacy, cost and support
 
