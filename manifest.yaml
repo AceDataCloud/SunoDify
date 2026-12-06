@@ -1,12 +1,12 @@
-version: 0.0.10
+version: 0.0.11
 type: plugin
 author: acedatacloud
 name: suno
 label:
-  en_US: Suno by Ace Data Cloud
-  ja_JP: Suno by Ace Data Cloud
-  zh_Hans: Suno（Ace Data Cloud）
-  pt_BR: Suno por Ace Data Cloud
+  en_US: Suno
+  ja_JP: Suno
+  zh_Hans: Suno
+  pt_BR: Suno
 description:
   en_US: Independent Ace Data Cloud integration for Suno. No Suno affiliation or endorsement is claimed.
   ja_JP: Ace Data Cloud による Suno の独立した連携です。Suno との提携や推奨を主張しません。
