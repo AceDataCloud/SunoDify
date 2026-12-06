@@ -1,18 +1,16 @@
 <!-- Generated from README.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
 
-# Suno for Dify: step-by-step guide
-
-> **Version note:** This guide uses the current source package's display name. Older Marketplace versions and historical screenshots may show an earlier name. Check the publisher `acedatacloud` when installing.
+# Suno for Dify
 
 **Suno** is an independent Ace Data Cloud integration; no affiliation with or endorsement by Suno is claimed. The plugin is free; service requests follow your Ace account permissions and current pricing.
 
-Generate instrumental music and retrieve the completed audio. This guide takes you from your first API key to the result in a Dify Workflow. Screenshots use Dify CE 1.17.1 in English; later versions may move the same controls.
+Generate instrumental music and retrieve the completed audio.
 
 [Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
-## 1. Install the correct plugin
+## 1. Install
 
-Open [Suno by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/suno) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Suno**. Its card should say **From Marketplace**.
+Open [Suno](https://marketplace.dify.ai/plugin/acedatacloud/suno) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Suno**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
