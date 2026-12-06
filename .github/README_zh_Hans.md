@@ -2,27 +2,25 @@
 
 # Suno Dify 插件
 
-**Suno** 是由 Ace Data Cloud 发布的独立集成，不声称与 Suno 存在关联或获得其背书。插件免费，实际请求按 Ace 账号权限和当前价格计费。
+在 Dify 中生成歌曲和纯音乐、创作歌词，并查询完成的音轨。**Suno** 是由 Ace Data Cloud 发布的独立集成，不声称与 Suno 存在关联或获得其背书。
 
-生成纯音乐，并查询完成后的音频。
-
-[English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+[English](README.md) · [服务和价格](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/SunoDify/main/docs/quickstart.dify.yml)
 
 ## 1. 安装插件
 
-在 Dify Marketplace 打开 [Suno](https://marketplace.dify.ai/plugin/acedatacloud/suno)，点击 **Install（安装）**并选择工作区。在 Dify 中打开 **Integrations → Tools → Tool Plugin → Suno**。
+在 Dify Marketplace 安装 [Suno](https://marketplace.dify.ai/plugin/acedatacloud/suno)。若工作区允许本地安装，也可从 [GitHub Releases](https://github.com/AceDataCloud/SunoDify/releases/latest) 下载 `.difypkg`，选择 **Plugins → Install Plugins → Local Package** 安装。 在 Marketplace 选择发布者 `acedatacloud`、插件 ID `suno`。
 
-如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
+插件需要能通过 HTTPS 访问 `api.acedata.cloud`。
 
 ## 2. 获取能调用该服务的 API Key
 
 1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)。
-2. 找到 **通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。本教程需要核对 **Suno** 的调用权限、余额和当前价格。
+2. 找到 **通用应用**。若没有这个卡片，点击 **初始化通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。首次运行前，检查 **Suno** 的调用权限、余额和当前价格。
 3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。然后点击图中 **①复制** 使用当前 Key；要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
 
 ![复制已有Key或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-4. 为单独创建的 Key 填名称，例如 `Dify tutorial`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/suno/audios`, `/suno/tasks`。
+4. 为单独创建的 Key 填名称，例如 `Dify`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/suno/audios`, `/suno/tasks`。
 
 ![创建独立的Dify凭据](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
 
@@ -50,6 +48,8 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 | Dify 字段 | 首跑值 |
 |---|---|
 | 模型 (`model`) | `chirp-v6` |
+| 操作 (`action`) | `generate` |
+| 自定义 (`custom`) | `false` |
 | 纯音乐 (`instrumental`) | `true` |
 | 时长 (`duration`) | `10` |
 
@@ -100,7 +100,7 @@ A short gentle instrumental piano melody for a sunrise, no vocals.
 | 现象 | 处理方法 |
 |---|---|
 | 授权失败、401/403 | 重新复制完整 API Token，去掉 `Bearer `；检查服务权限、余额、过期时间和允许的 API。 |
-| 参数错误、400 | 核对示例中的模型、操作、分辨率和 JSON 格式，不要混用不同操作的字段。 |
+| 参数错误、400 | 首跑选择 Generate，关闭 Custom 并开启 Instrumental，再填提示词和所选模型支持的时长。 |
 | `pending` / 媒体列表为空 | 继续查原任务 ID，不重新生成。 |
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时、5xx、任务失败 | 先看原任务与请求历史，再决定是否重提；联系支持只提供 task_id/trace_id，不提供 Key。 |

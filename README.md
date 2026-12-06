@@ -1,26 +1,24 @@
 # Suno for Dify
 
-**Suno** is an independent Ace Data Cloud integration; no affiliation with or endorsement by Suno is claimed. The plugin is free; service requests follow your Ace account permissions and current pricing.
+Create songs and instrumentals, write lyrics and retrieve finished tracks in Dify. **Suno** is an independent Ace Data Cloud integration; no affiliation with or endorsement by Suno is claimed.
 
-Generate instrumental music and retrieve the completed audio.
-
-[Read in Simplified Chinese](https://github.com/AceDataCloud/SunoDify/blob/main/readme/README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+[Simplified Chinese](https://github.com/AceDataCloud/SunoDify/blob/main/readme/README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/SunoDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install
 
-Open [Suno](https://marketplace.dify.ai/plugin/acedatacloud/suno) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Suno**.
+Install [Suno](https://marketplace.dify.ai/plugin/acedatacloud/suno) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/SunoDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages. In the Marketplace version, search for publisher `acedatacloud` and plugin ID `suno`.
 
-If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
+The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
 ## 2. Get an API key with the correct access
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen).
-2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **Suno** access and current pricing/balance before generating.
-3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
+2. Find **General Application**. If it is missing, choose **Initialize General Application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. Before the first run, check **Suno** access and current pricing and balance.
+3. If the **General Application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
 ![Copy an existing API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-4. For a separate key created through **Manage Keys**, give it a name, such as `Dify tutorial`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/suno/audios`, `/suno/tasks`.
+4. For a separate key created through **Manage Keys**, give it a name, such as `Dify`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/suno/audios`, `/suno/tasks`.
 
 ![Create an optional separate key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
 
@@ -48,6 +46,8 @@ Select **Suno Generate Audios** and set these fields. Leave unmentioned optional
 | Dify field | First-run value |
 |---|---|
 | Model (`model`) | `chirp-v6` |
+| Action (`action`) | `generate` |
+| Custom (`custom`) | `false` |
 | Instrumental (`instrumental`) | `true` |
 | Duration (`duration`) | `10` |
 
@@ -98,7 +98,7 @@ Your task ID and media URL will differ from the example.
 | What you see | What to do |
 |---|---|
 | Authorization fails / 401 or 403 | Copy the full API token, remove `Bearer `, check service access, balance, expiration and Allowed APIs. |
-| Invalid parameter / 400 | Copy the exact example model, action, resolution and JSON shape. Do not combine unrelated action fields. |
+| Invalid parameter / 400 | For the first run, use Generate, leave Custom off and turn Instrumental on. Fill in the prompt and a duration supported by the chosen model. |
 | `pending` or an empty media list | Query the same task ID again. Never regenerate just to poll. |
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
