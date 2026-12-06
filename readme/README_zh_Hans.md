@@ -2,7 +2,9 @@
 
 在 Dify 中生成歌曲和纯音乐、创作歌词，并查询完成的音轨。**Suno** 是由 Ace Data Cloud 发布的独立集成，不声称与 Suno 存在关联或获得其背书。
 
-[English](https://github.com/AceDataCloud/SunoDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/SunoDify/main/docs/quickstart.dify.yml)
+[English](https://github.com/AceDataCloud/SunoDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+> **第一次生成音频**：安装插件并配置 Ace API Key，在 Studio [导入示例工作流](https://raw.githubusercontent.com/AceDataCloud/SunoDify/v0.1.2/docs/quickstart.dify.yml)，选择凭据并点击 **Test Run**。打开 `media_urls` 里的音频链接。任务进行中时，用原 `task_id` 查询。
 
 ## 1. 安装插件
 
@@ -109,8 +111,6 @@ A short gentle instrumental piano melody for a sunrise, no vocals.
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时、5xx、任务失败 | 先看原任务与请求历史，再决定是否重提；联系支持只提供 task_id/trace_id，不提供 Key。 |
 | 链接打不开 | 先确认任务最终成功，再检查 Dify 服务器/浏览器是否能访问返回的链接。 |
-
-[下载可导入工作流](https://github.com/AceDataCloud/SunoDify/raw/refs/heads/main/docs/quickstart.dify.yml)。在 Studio 导入后配置自己的凭据；文件不含任何 Key。
 
 ## 隐私、费用与支持
 
