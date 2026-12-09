@@ -420,7 +420,18 @@ class AceDataSunoClient:
             if isinstance(result, dict)
             else ""
         )
-        return self.normalize(result, task_id, synchronous=not asynchronous)
+        completed_upload = False
+        if tool == "suno_upload_reference_audio" and isinstance(result, dict):
+            data = result.get("data")
+            audio_id = data.get("audio_id") if isinstance(data, dict) else None
+            completed_upload = (
+                result.get("success") is True
+                and isinstance(audio_id, str)
+                and bool(audio_id.strip())
+            )
+        return self.normalize(
+            result, task_id, synchronous=not asynchronous, completed_upload=completed_upload
+        )
 
     def normalize(
         self,
@@ -429,6 +440,7 @@ class AceDataSunoClient:
         *,
         retrieved: bool = False,
         synchronous: bool = False,
+        completed_upload: bool = False,
     ) -> dict[str, Any]:
         pending = {
             "status": "pending",
@@ -483,7 +495,7 @@ class AceDataSunoClient:
         done = (
             (synchronous and not task_id)
             or (bool(states) and all(s in COMPLETE for s in states))
-            or (bool(urls) and not states)
+            or (not states and (bool(urls) or completed_upload))
         )
         if failures and urls and False:
             done = all(s in COMPLETE | FAILED for s in states)
@@ -536,6 +548,11 @@ def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]
 def finalize_payload(
     tool: str, body: dict[str, Any], values: dict[str, Any], endpoint: dict[str, Any]
 ) -> dict[str, Any]:
+    if tool == "suno_upload_reference_audio" and "persona_id" in body:
+        if body.get("mode") == "enhanced":
+            raise ValueError("Persona ID is only supported for standard uploads.")
+        if isinstance(body["persona_id"], str):
+            body["persona_id"] = body["persona_id"].strip()
     if endpoint["path"] == "/suno/audios":
         action = body.get("action", "generate")
         if action == "generate":

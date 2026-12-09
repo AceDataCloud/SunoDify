@@ -66,6 +66,17 @@ parameters:
     en_US: Set callback url for this operation.
     zh_Hans: 可选的 HTTPS 回调地址。增强上传完成或失败后，结果将发送至该地址。
   llm_description: Set callback url for this operation.
+- name: persona_id
+  type: string
+  required: false
+  form: form
+  label:
+    en_US: Persona ID
+    zh_Hans: 音色 ID
+  human_description:
+    en_US: For standard uploads, optionally associate the reference audio with an existing private voice. Use the same persona ID for the cover.
+    zh_Hans: 标准上传时可选填已有的私有音色 ID，将参考音频与该音色绑定。翻唱时使用同一个音色 ID。
+  llm_description: Existing private voice ID for a standard reference upload. Omit it for enhanced uploads.
 output_schema:
   type: object
   properties:

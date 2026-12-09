@@ -99,6 +99,10 @@ A completed result has this shape (the URL below illustrates the field; use your
 
 Your task ID and media URL will differ from the example.
 
+## Use an uploaded reference for a cover
+
+In **Suno Upload Reference Audio**, choose `standard` and provide an audio URL you have permission to use. If the cover uses an existing private voice, fill in **Persona ID**. In **Suno Generate Audios**, choose `upload_cover` and pass the returned `data.audio_id` and the same Persona ID. Enhanced uploads require their own task lookup and do not support Persona ID. [Reference audio upload guide](https://docs.acedata.cloud/en/guides/suno/suno_upload)
+
 ## Troubleshooting
 
 | What you see | What to do |
