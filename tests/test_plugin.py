@@ -14,6 +14,7 @@ import tools.acedata_client as api
 from tools.acedata_client import AceDataSunoClient as Client
 from tools.acedata_client import AceDataSunoError as APIError
 from tools.api_contracts import ENDPOINTS, TASK_PATH
+from tools.suno_upload_reference_audio import SunoUploadReferenceAudioTool
 
 
 def response(body, status=200):
@@ -48,6 +49,77 @@ def test_credentials_are_read_only(monkeypatch):
         assert args == ("POST", api.BASE + TASK_PATH)
         assert kwargs["json"]["action"] == "retrieve"
         assert kwargs["allow_redirects"] is False
+
+
+@pytest.mark.parametrize(
+    ("inputs", "sent_fields", "service_result", "expected_status"),
+    [
+        (
+            {},
+            {},
+            {"success": True, "task_id": "upload-task", "data": {"audio_id": "reference-audio"}},
+            "succeeded",
+        ),
+        (
+            {"mode": "standard", "persona_id": " existing-voice "},
+            {"mode": "standard", "persona_id": "existing-voice"},
+            {"success": True, "task_id": "upload-task", "data": {"audio_id": "reference-audio"}},
+            "succeeded",
+        ),
+        (
+            {"mode": "enhanced", "name": "Reference song"},
+            {"mode": "enhanced", "name": "Reference song"},
+            {"task_id": "upload-task", "trace_id": "upload-trace"},
+            "pending",
+        ),
+    ],
+)
+def test_upload_tool_preserves_voice_and_distinguishes_completed_uploads(
+    monkeypatch, inputs, sent_fields, service_result, expected_status
+):
+    audio_url = "https://example.invalid/reference.mp3"
+    calls = []
+
+    def send(method, url, **kwargs):
+        assert method == "POST" and url == api.BASE + "/suno/upload"
+        calls.append(kwargs["json"])
+        return response(service_result)
+
+    monkeypatch.setattr(requests, "request", send)
+    tool = SunoUploadReferenceAudioTool(
+        runtime=ToolRuntime(
+            credentials={"acedata_bearer_token": "fixture-token"}, user_id=None, session_id=None
+        ),
+        session=None,
+    )
+    messages = list(tool._invoke({"audio_url": audio_url, **inputs}))
+    variables = {
+        message.message.variable_name: message.message.variable_value
+        for message in messages
+        if message.type.value == "variable"
+    }
+    assert calls == [{"audio_url": audio_url, **sent_fields}]
+    assert variables["task_id"] == "upload-task"
+    assert variables["status"] == expected_status
+    assert variables["success"] is (expected_status == "succeeded")
+    assert variables["data"] == service_result.get("data", service_result)
+
+
+@pytest.mark.parametrize(
+    ("inputs", "error"),
+    [
+        ({"mode": "enhanced", "persona_id": "existing-voice"}, "only supported for standard"),
+        ({"persona_id": "   "}, "Invalid persona_id"),
+        ({"persona_id": 123}, "Invalid persona_id"),
+    ],
+)
+def test_upload_rejects_invalid_persona_before_request(monkeypatch, inputs, error):
+    monkeypatch.setattr(requests, "request", lambda *a, **k: pytest.fail("invalid request escaped"))
+    with pytest.raises(ValueError, match=error):
+        Client("fixture-token").invoke(
+            "suno_upload_reference_audio",
+            {"audio_url": "https://example.invalid/ref.mp3", **inputs},
+        )
 
 
 @pytest.mark.parametrize("status", [302, 400, 401, 403, 429, 500])

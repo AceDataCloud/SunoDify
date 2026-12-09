@@ -101,6 +101,10 @@ A short gentle instrumental piano melody for a sunrise, no vocals.
 
 你的任务 ID 和链接会与示例不同。
 
+## 上传参考音频并翻唱
+
+在 **Suno 上传参考音频**中选择 `standard`，填入你有权使用的音频链接。使用已有私有音色翻唱时，填写**音色 ID**。然后在 **Suno 生成歌曲**中选择 `upload_cover`，传入上传返回的 `data.audio_id` 和同一个音色 ID。增强上传需要查询原任务，且不支持指定音色 ID。[参考音频上传指南](https://docs.acedata.cloud/zh-Hans/guides/suno/suno_upload?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+
 ## 常见问题
 
 | 现象 | 处理方法 |

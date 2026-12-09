@@ -268,6 +268,7 @@ ENDPOINTS = {
                 "mode": {"type": "string", "enum": ["standard", "enhanced"]},
                 "name": {"type": "string", "minLength": 1, "maxLength": 100},
                 "callback_url": {"type": "string", "format": "uri"},
+                "persona_id": {"type": "string", "minLength": 1},
             },
         },
         "properties": {
@@ -275,6 +276,7 @@ ENDPOINTS = {
             "mode": {"type": "string", "enum": ["standard", "enhanced"]},
             "name": {"type": "string", "minLength": 1, "maxLength": 100},
             "callback_url": {"type": "string", "format": "uri"},
+            "persona_id": {"type": "string", "minLength": 1},
         },
         "parameters": [],
         "defaults": {},
