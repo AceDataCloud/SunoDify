@@ -1,4 +1,4 @@
-version: 0.1.5
+version: 0.1.6
 type: plugin
 author: acedatacloud
 name: suno
@@ -12,8 +12,8 @@ description:
   ja_JP: Ace Data Cloud による Suno の独立した連携です。Suno との提携や推奨を主張しません。
   zh_Hans: Ace Data Cloud 的 Suno 独立集成；不声称与 Suno 存在关联或获得其背书。
   pt_BR: Integração independente da Ace Data Cloud para Suno. Não alegamos afiliação ou endosso da Suno.
-icon: icon.png
-icon_dark: icon.png
+icon: icon.jpg
+icon_dark: icon.jpg
 tags:
   - entertainment
 resource:

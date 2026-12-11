@@ -1,7 +1,7 @@
 # Verification evidence
 
 - `test_plugin.py` and `contract-examples.json`: SDK registration, Dify defaults, request shapes, read-only credential validation, task/batch states, error redaction and no paid retries.
-- `branding-source.json`: original icon provenance and SHA256. `create_brand_icon.py` documents the optional Pillow-based artwork generation; it is not part of the runtime package.
+- `branding-source.json`: Nexior artwork source and SHA-256 for the packaged icon.
 - `parity-audit.json` / `mcp-parity.json`: current backend/MCP revisions and operation/parameter mapping.
 - `e2e-results.json`: previous actual Dify primary-operation results, when available.
 - `e2e-audit.json`: second-audit actual Dify workflows, when available.
