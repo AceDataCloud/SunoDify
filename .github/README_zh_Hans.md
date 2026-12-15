@@ -8,6 +8,8 @@
 
 > **第一次生成音频**：安装插件并配置 Ace API Key，在 Studio [导入示例工作流](https://raw.githubusercontent.com/AceDataCloud/SunoDify/v0.1.2/docs/quickstart.dify.yml)，选择凭据并点击 **Test Run**。打开 `media_urls` 里的音频链接。任务进行中时，用原 `task_id` 查询。
 
+在歌曲生成的 `model` 参数中选择 `chirp-v6.1`，或选择 `chirp-v6.1-wild` 探索更多曲风与配器变化。
+
 ## 1. 安装插件
 
 ### 从 Dify Marketplace 安装
